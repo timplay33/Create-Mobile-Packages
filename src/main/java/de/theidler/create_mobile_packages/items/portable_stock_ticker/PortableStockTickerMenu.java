@@ -27,6 +27,9 @@ public class PortableStockTickerMenu extends AbstractContainerMenu {
                         Component.translatable("item.create_mobile_packages.portable_stock_ticker.not_linked"), true);
             }
             this.portableStockTicker = pst;
+            pst.previouslyUsedAddress = pst.loadAddressFromStack(stack);
+            pst.categories = pst.loadCategoriesFromStack(stack);
+            pst.hiddenCategoriesByPlayer = pst.getHiddenCategoriesByPlayerFromStack(stack);
         }
         this.player = playerInventory.player;
 
