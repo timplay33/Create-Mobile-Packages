@@ -975,6 +975,8 @@ public class PortableStockTickerScreen extends AbstractSimiContainerScreen<Porta
             return;
         }
         RecipeRequestHelper.requestCraftable(this, cbis, requestedDifference);
+        if (cbis.get().amount() <= 0)
+            recipesToOrder.remove(cbis);
     }
 
     private void requestCustomFluidCraftable(CraftableGenericStack cbis, int requestedDifference,
